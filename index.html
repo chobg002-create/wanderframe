@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WANDERFRAME — Travel Photography Journal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --ink: #1a1614;
+    --rust: #c4541a;
+    --sand: #d4b896;
+    --olive: #6b7c5a;
+    --dusk: #8c7b6e;
+    --paper: #ede8de;
+    --shadow: rgba(26,22,20,0.12);
+  }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: ‘Cormorant Garamond’, Georgia, serif;
+background: var(–cream);
+color: var(–ink);
+overflow-x: hidden;
+cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+position: fixed;
+width: 12px; height: 12px;
+background: var(–rust);
+border-radius: 50%;
+pointer-events: none;
+z-index: 9999;
+transform: translate(-50%, -50%);
+transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease, background 0.2s ease;
+mix-blend-mode: multiply;
+}
+.cursor-ring {
+position: fixed;
+width: 36px; height: 36px;
+border: 1px solid var(–rust);
+border-radius: 50%;
+pointer-events: none;
+z-index: 9998;
+transform: translate(-50%, -50%);
+transition: transform 0.15s ease, width 0.3s ease, height 0.3s ease, opacity 0.2s ease;
+opacity: 0.6;
+}
+body:hover .cursor { opacity: 1; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(–cream); }
+::-webkit-scrollbar-thumb { background: var(–rust); }
+
+/* –– NAV –– */
+nav {
+position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+padding: 1.5rem 3rem;
+display: flex; align-items: center; justify-content: space-between;
+mix-blend-mode: multiply;
+}
+.nav-logo {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.1rem;
+font-weight: 900;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–ink);
+text-decoration: none;
+}
+.nav-links {
+display: flex; gap: 2.5rem; list-style: none;
+}
+.nav-links a {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.65rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–ink);
+text-decoration: none;
+opacity: 0.7;
+transition: opacity 0.2s;
+}
+.nav-links a:hover { opacity: 1; color: var(–rust); }
+
+/* –– HERO –– */
+.hero {
+height: 100vh;
+position: relative;
+display: grid;
+grid-template-columns: 1fr 1fr;
+overflow: hidden;
+}
+
+.hero-left {
+display: flex; flex-direction: column;
+justify-content: flex-end;
+padding: 6rem 3rem 5rem 3rem;
+position: relative; z-index: 2;
+}
+
+.hero-eyebrow {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.65rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–rust);
+margin-bottom: 1.5rem;
+opacity: 0;
+animation: fadeUp 0.8s 0.2s forwards;
+}
+
+.hero-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(4rem, 8vw, 7.5rem);
+font-weight: 900;
+line-height: 0.88;
+letter-spacing: -0.02em;
+color: var(–ink);
+margin-bottom: 2rem;
+opacity: 0;
+animation: fadeUp 0.8s 0.4s forwards;
+}
+.hero-title em {
+font-style: italic;
+color: var(–rust);
+}
+
+.hero-sub {
+font-size: 1.25rem;
+font-weight: 300;
+line-height: 1.6;
+color: var(–dusk);
+max-width: 380px;
+opacity: 0;
+animation: fadeUp 0.8s 0.6s forwards;
+}
+
+.hero-cta {
+margin-top: 3rem;
+display: flex; align-items: center; gap: 2rem;
+opacity: 0;
+animation: fadeUp 0.8s 0.8s forwards;
+}
+.btn-primary {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.65rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–cream);
+background: var(–ink);
+padding: 1rem 2rem;
+text-decoration: none;
+transition: background 0.3s, transform 0.2s;
+display: inline-block;
+}
+.btn-primary:hover { background: var(–rust); transform: translateY(-2px); }
+
+.hero-stats {
+display: flex; gap: 3rem;
+}
+.stat-num {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.5rem;
+font-weight: 700;
+color: var(–ink);
+}
+.stat-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.6rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–dusk);
+}
+
+.hero-right {
+position: relative; overflow: hidden;
+opacity: 0;
+animation: fadeIn 1.2s 0.3s forwards;
+}
+
+.hero-photo {
+width: 100%; height: 100%;
+object-fit: cover;
+filter: sepia(15%) contrast(1.05);
+transform: scale(1.05);
+animation: slowZoom 20s ease-in-out infinite alternate;
+}
+
+.hero-photo-overlay {
+position: absolute; inset: 0;
+background: linear-gradient(to right, var(–cream) 0%, transparent 20%),
+linear-gradient(to bottom, transparent 60%, rgba(26,22,20,0.3) 100%);
+}
+
+.hero-caption {
+position: absolute;
+bottom: 2rem; right: 2rem;
+font-family: ‘DM Mono’, monospace;
+font-size: 0.6rem;
+letter-spacing: 0.15em;
+color: var(–cream);
+opacity: 0.7;
+text-transform: uppercase;
+writing-mode: vertical-rl;
+transform: rotate(180deg);
+}
+
+/* Decorative line */
+.hero-line {
+position: absolute;
+left: 50%;
+top: 15%;
+bottom: 15%;
+width: 1px;
+background: linear-gradient(to bottom, transparent, var(–sand), transparent);
+z-index: 3;
+}
+
+/* –– TICKER –– */
+.ticker {
+background: var(–ink);
+padding: 0.9rem 0;
+overflow: hidden;
+white-space: nowrap;
+}
+.ticker-inner {
+display: inline-flex;
+animation: ticker 30s linear infinite;
+}
+.ticker-item {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.65rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–sand);
+padding: 0 3rem;
+}
+.ticker-dot {
+color: var(–rust);
+font-size: 1rem;
+}
+
+/* –– SECTION LABEL –– */
+.section-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.6rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–rust);
+margin-bottom: 1rem;
+}
+
+/* –– FEATURED –– */
+.featured {
+padding: 8rem 3rem;
+display: grid;
+grid-template-columns: 1fr 1.4fr;
+gap: 6rem;
+align-items: center;
+}
+
+.featured-text .section-label { margin-bottom: 1.5rem; }
+
+.featured-heading {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2.5rem, 4vw, 3.5rem);
+font-weight: 700;
+line-height: 1.1;
+margin-bottom: 1.5rem;
+color: var(–ink);
+}
+.featured-heading em { font-style: italic; color: var(–rust); }
+
+.featured-body {
+font-size: 1.15rem;
+line-height: 1.8;
+color: var(–dusk);
+font-weight: 300;
+margin-bottom: 2rem;
+}
+
+.featured-meta {
+display: flex; align-items: center; gap: 1.5rem;
+font-family: ‘DM Mono’, monospace;
+font-size: 0.6rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–dusk);
+margin-bottom: 2.5rem;
+}
+.meta-sep { opacity: 0.3; }
+
+.featured-photos {
+position: relative;
+height: 600px;
+}
+
+.featured-photo-main {
+position: absolute;
+right: 0; top: 0;
+width: 75%; height: 80%;
+object-fit: cover;
+filter: sepia(10%) contrast(1.05);
+box-shadow: 20px 20px 60px var(–shadow);
+}
+
+.featured-photo-accent {
+position: absolute;
+left: 0; bottom: 0;
+width: 45%; height: 50%;
+object-fit: cover;
+filter: sepia(15%) contrast(1.05);
+box-shadow: -10px 10px 40px var(–shadow);
+border: 6px solid var(–cream);
+}
+
+.featured-photo-label {
+position: absolute;
+bottom: calc(50% + 1rem); left: calc(45% - 1rem);
+font-family: ‘DM Mono’, monospace;
+font-size: 0.55rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–dusk);
+writing-mode: vertical-rl;
+transform: rotate(180deg);
+}
+
+/* –– GRID –– */
+.grid-section {
+padding: 5rem 3rem 8rem;
+background: var(–paper);
+}
+
+.grid-header {
+display: flex; align-items: flex-end; justify-content: space-between;
+margin-bottom: 4rem;
+}
+
+.grid-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2rem, 3vw, 2.8rem);
+font-weight: 700;
+color: var(–ink);
+}
+
+.view-all {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.6rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–rust);
+text-decoration: none;
+border-bottom: 1px solid var(–rust);
+padding-bottom: 2px;
+transition: opacity 0.2s;
+}
+.view-all:hover { opacity: 0.7; }
+
+.photo-grid {
+display: grid;
+grid-template-columns: repeat(12, 1fr);
+grid-template-rows: auto;
+gap: 1.5rem;
+}
+
+.photo-card {
+position: relative; overflow: hidden;
+cursor: none;
+transition: transform 0.4s ease;
+}
+.photo-card:hover { transform: scale(1.01); }
+.photo-card:hover .card-overlay { opacity: 1; }
+.photo-card:hover .card-img { filter: sepia(10%) contrast(1.1) brightness(0.9); }
+
+.photo-card.large  { grid-column: span 5; grid-row: span 2; }
+.photo-card.wide   { grid-column: span 7; }
+.photo-card.medium { grid-column: span 4; }
+.photo-card.small  { grid-column: span 3; }
+.photo-card.tall   { grid-column: span 4; grid-row: span 2; }
+
+.card-img {
+width: 100%; height: 100%;
+object-fit: cover;
+display: block;
+min-height: 200px;
+filter: sepia(10%) contrast(1.05);
+transition: filter 0.4s ease;
+}
+
+.photo-card.large .card-img  { min-height: 500px; }
+.photo-card.tall .card-img   { min-height: 420px; }
+.photo-card.wide .card-img   { min-height: 250px; }
+.photo-card.medium .card-img { min-height: 220px; }
+.photo-card.small .card-img  { min-height: 200px; }
+
+.card-overlay {
+position: absolute; inset: 0;
+background: linear-gradient(to top, rgba(26,22,20,0.85) 0%, transparent 50%);
+opacity: 0;
+transition: opacity 0.4s ease;
+padding: 2rem;
+display: flex; flex-direction: column; justify-content: flex-end;
+}
+
+.card-location {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.55rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–sand);
+margin-bottom: 0.5rem;
+}
+.card-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.2rem;
+font-style: italic;
+color: var(–cream);
+margin-bottom: 0.75rem;
+}
+.card-tag {
+display: inline-block;
+font-family: ‘DM Mono’, monospace;
+font-size: 0.55rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–rust);
+border: 1px solid var(–rust);
+padding: 0.25rem 0.75rem;
+width: fit-content;
+}
+
+/* –– BLOG POSTS –– */
+.blog-section { padding: 8rem 3rem; }
+
+.blog-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 4rem;
+margin-top: 4rem;
+}
+
+.blog-card {}
+.blog-card-image {
+width: 100%; height: 280px;
+object-fit: cover;
+filter: sepia(10%) contrast(1.05);
+margin-bottom: 1.5rem;
+transition: filter 0.3s;
+}
+.blog-card:hover .blog-card-image { filter: sepia(20%) contrast(1.1); }
+
+.blog-card-meta {
+display: flex; gap: 1.5rem; align-items: center;
+font-family: ‘DM Mono’, monospace;
+font-size: 0.58rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–dusk);
+margin-bottom: 1rem;
+}
+.tag-pill {
+background: var(–rust);
+color: var(–cream);
+padding: 0.2rem 0.6rem;
+font-size: 0.5rem;
+}
+
+.blog-card-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.5rem;
+font-weight: 700;
+line-height: 1.2;
+color: var(–ink);
+margin-bottom: 1rem;
+transition: color 0.2s;
+}
+.blog-card:hover .blog-card-title { color: var(–rust); }
+
+.blog-card-excerpt {
+font-size: 1rem;
+line-height: 1.7;
+color: var(–dusk);
+font-weight: 300;
+margin-bottom: 1.5rem;
+}
+
+.read-more {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.6rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–ink);
+text-decoration: none;
+display: flex; align-items: center; gap: 0.75rem;
+transition: gap 0.2s, color 0.2s;
+}
+.read-more:hover { gap: 1.25rem; color: var(–rust); }
+.read-more::after { content: ‘→’; }
+
+/* –– QUOTE –– */
+.quote-section {
+padding: 8rem 3rem;
+background: var(–ink);
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.quote-section::before {
+content: ‘”’;
+position: absolute;
+top: -2rem;
+left: 50%;
+transform: translateX(-50%);
+font-family: ‘Playfair Display’, serif;
+font-size: 30rem;
+color: rgba(255,255,255,0.03);
+pointer-events: none;
+line-height: 1;
+}
+.quote-text {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(1.8rem, 3.5vw, 3rem);
+font-style: italic;
+font-weight: 400;
+color: var(–cream);
+line-height: 1.4;
+max-width: 900px;
+margin: 0 auto 2rem;
+position: relative; z-index: 1;
+}
+.quote-author {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.65rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–rust);
+}
+
+/* –– MAP/DESTINATIONS –– */
+.destinations { padding: 8rem 3rem; background: var(–paper); }
+
+.dest-grid {
+display: grid;
+grid-template-columns: repeat(5, 1fr);
+gap: 1.5rem;
+margin-top: 4rem;
+}
+.dest-item {
+position: relative; overflow: hidden;
+aspect-ratio: 3/4;
+cursor: none;
+}
+.dest-item img {
+width: 100%; height: 100%;
+object-fit: cover;
+filter: sepia(20%) contrast(1.05) brightness(0.85);
+transition: transform 0.5s ease, filter 0.3s;
+}
+.dest-item:hover img { transform: scale(1.08); filter: sepia(10%) contrast(1.1) brightness(0.75); }
+.dest-overlay {
+position: absolute; inset: 0;
+display: flex; flex-direction: column;
+justify-content: flex-end;
+padding: 1.5rem;
+background: linear-gradient(to top, rgba(26,22,20,0.8) 0%, transparent 60%);
+}
+.dest-country {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.55rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–sand);
+margin-bottom: 0.3rem;
+}
+.dest-name {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.2rem;
+font-weight: 700;
+color: var(–cream);
+}
+.dest-count {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.55rem;
+color: var(–rust);
+margin-top: 0.3rem;
+}
+
+/* –– NEWSLETTER –– */
+.newsletter {
+padding: 7rem 3rem;
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 6rem;
+align-items: center;
+border-top: 1px solid var(–sand);
+}
+.newsletter-heading {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2rem, 3vw, 2.8rem);
+font-weight: 700;
+line-height: 1.2;
+color: var(–ink);
+}
+.newsletter-heading em { font-style: italic; color: var(–rust); }
+.newsletter-sub {
+font-size: 1.1rem;
+color: var(–dusk);
+font-weight: 300;
+margin-top: 1rem;
+line-height: 1.7;
+}
+.newsletter-form {
+display: flex; flex-direction: column; gap: 1rem;
+}
+.newsletter-input {
+background: transparent;
+border: none;
+border-bottom: 1px solid var(–sand);
+padding: 1rem 0;
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.1rem;
+color: var(–ink);
+outline: none;
+transition: border-color 0.2s;
+}
+.newsletter-input:focus { border-color: var(–rust); }
+.newsletter-input::placeholder { color: var(–dusk); opacity: 0.6; }
+.newsletter-btn {
+background: var(–rust);
+color: var(–cream);
+border: none;
+padding: 1.1rem 2rem;
+font-family: ‘DM Mono’, monospace;
+font-size: 0.65rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+cursor: none;
+transition: background 0.2s, transform 0.2s;
+align-self: flex-start;
+}
+.newsletter-btn:hover { background: var(–ink); transform: translateY(-2px); }
+
+/* –– FOOTER –– */
+footer {
+background: var(–ink);
+padding: 4rem 3rem 2rem;
+color: var(–cream);
+}
+.footer-top {
+display: flex; justify-content: space-between; align-items: flex-start;
+margin-bottom: 4rem;
+padding-bottom: 3rem;
+border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.footer-brand {
+font-family: ‘Playfair Display’, serif;
+font-size: 2rem;
+font-weight: 900;
+letter-spacing: 0.1em;
+color: var(–cream);
+}
+.footer-tagline {
+font-size: 0.95rem;
+color: var(–dusk);
+font-weight: 300;
+margin-top: 0.5rem;
+font-style: italic;
+}
+.footer-links {
+display: flex; gap: 5rem;
+}
+.footer-col h4 {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.55rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–rust);
+margin-bottom: 1.5rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+.footer-col a {
+font-size: 0.95rem;
+color: var(–dusk);
+text-decoration: none;
+font-weight: 300;
+transition: color 0.2s;
+}
+.footer-col a:hover { color: var(–cream); }
+.footer-bottom {
+display: flex; justify-content: space-between; align-items: center;
+font-family: ‘DM Mono’, monospace;
+font-size: 0.55rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–dusk);
+opacity: 0.5;
+}
+
+/* –– ANIMATIONS –– */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(30px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+from { opacity: 0; }
+to   { opacity: 1; }
+}
+@keyframes slowZoom {
+from { transform: scale(1.05); }
+to   { transform: scale(1.15); }
+}
+@keyframes ticker {
+from { transform: translateX(0); }
+to   { transform: translateX(-50%); }
+}
+
+/* Scroll reveal */
+.reveal {
+opacity: 0;
+transform: translateY(40px);
+transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+
+<nav>
+  <a href="#" class="nav-logo">Wanderframe</a>
+  <ul class="nav-links">
+    <li><a href="#journal">Journal</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Vol. 07 — Spring 2026</p>
+    <h1 class="hero-title">Through<br>the <em>Lens</em><br>of the<br>World</h1>
+    <p class="hero-sub">A visual journal of slow travel — where every frame is a story waiting to be told.</p>
+    <div class="hero-cta">
+      <a href="#journal" class="btn-primary">Read the Journal</a>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">64</div>
+          <div class="stat-label">Countries</div>
+        </div>
+        <div>
+          <div class="stat-num">3.2k</div>
+          <div class="stat-label">Frames</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-photo" src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=1200&q=80" alt="Kyoto morning fog">
+    <div class="hero-photo-overlay"></div>
+    <span class="hero-caption">Kyoto, Japan — March 2026</span>
+  </div>
+  <div class="hero-line"></div>
+</section>
+
+<!-- TICKER -->
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Japan <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Morocco <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Patagonia <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Iceland <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Vietnam <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Portugal <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Ethiopia <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">New Zealand <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Peru <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Georgia <span class="ticker-dot">·</span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">Japan <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Morocco <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Patagonia <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Iceland <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Vietnam <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Portugal <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Ethiopia <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">New Zealand <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Peru <span class="ticker-dot">·</span></span>
+    <span class="ticker-item">Georgia <span class="ticker-dot">·</span></span>
+  </div>
+</div>
+
+<!-- FEATURED -->
+
+<section class="featured">
+  <div class="featured-text reveal">
+    <p class="section-label">Featured Story</p>
+    <h2 class="featured-heading">The <em>Ancient Medinas</em> of Morocco</h2>
+    <p class="featured-body">Wandering through Fès at dawn, before the city wakes — the labyrinthine alleyways reveal themselves slowly, like a secret shared only with those patient enough to wait.</p>
+    <div class="featured-meta">
+      <span>Morocco</span>
+      <span class="meta-sep">|</span>
+      <span>February 2026</span>
+      <span class="meta-sep">|</span>
+      <span>14 min read</span>
+    </div>
+    <a href="#" class="btn-primary">Read Full Story</a>
+  </div>
+  <div class="featured-photos reveal reveal-delay-2">
+    <img class="featured-photo-main"
+         src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=800&q=80"
+         alt="Morocco medina">
+    <img class="featured-photo-accent"
+         src="https://images.unsplash.com/photo-1548774928-5dc61c8a3e1e?w=500&q=80"
+         alt="Morocco spices">
+    <span class="featured-photo-label">Fès el-Bali, Fez</span>
+  </div>
+</section>
+
+<!-- PHOTO GRID -->
+
+<section class="grid-section" id="gallery">
+  <div class="grid-header reveal">
+    <div>
+      <p class="section-label">Latest Frames</p>
+      <h2 class="grid-title">Recent Captures</h2>
+    </div>
+    <a href="#" class="view-all">View Full Gallery</a>
+  </div>
+
+  <div class="photo-grid">
+    <div class="photo-card large reveal">
+      <img class="card-img" src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80" alt="Mountain landscape">
+      <div class="card-overlay">
+        <span class="card-location">Patagonia, Argentina</span>
+        <h3 class="card-title">Torres del Paine at Golden Hour</h3>
+        <span class="card-tag">Landscape</span>
+      </div>
+    </div>
+    <div class="photo-card wide reveal reveal-delay-1">
+      <img class="card-img" src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=800&q=80" alt="Kyoto temple">
+      <div class="card-overlay">
+        <span class="card-location">Kyoto, Japan</span>
+        <h3 class="card-title">Fushimi Inari in Rain</h3>
+        <span class="card-tag">Architecture</span>
+      </div>
+    </div>
+    <div class="photo-card medium reveal reveal-delay-2">
+      <img class="card-img" src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=600&q=80" alt="Iceland waterfall">
+      <div class="card-overlay">
+        <span class="card-location">Iceland</span>
+        <h3 class="card-title">Northern Cascade</h3>
+        <span class="card-tag">Nature</span>
+      </div>
+    </div>
+    <div class="photo-card small reveal reveal-delay-3">
+      <img class="card-img" src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?w=500&q=80" alt="Portugal">
+      <div class="card-overlay">
+        <span class="card-location">Lisbon, Portugal</span>
+        <h3 class="card-title">Alfama Trams</h3>
+        <span class="card-tag">Street</span>
+      </div>
+    </div>
+    <div class="photo-card tall reveal reveal-delay-1">
+      <img class="card-img" src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" alt="Vietnam">
+      <div class="card-overlay">
+        <span class="card-location">Hoi An, Vietnam</span>
+        <h3 class="card-title">Lantern Festival</h3>
+        <span class="card-tag">Culture</span>
+      </div>
+    </div>
+    <div class="photo-card medium reveal reveal-delay-2">
+      <img class="card-img" src="https://images.unsplash.com/photo-1501612780327-45045538702b?w=600&q=80" alt="Santorini">
+      <div class="card-overlay">
+        <span class="card-location">Santorini, Greece</span>
+        <h3 class="card-title">Oia at Sunset</h3>
+        <span class="card-tag">Architecture</span>
+      </div>
+    </div>
+    <div class="photo-card small reveal reveal-delay-3">
+      <img class="card-img" src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=500&q=80" alt="Bali">
+      <div class="card-overlay">
+        <span class="card-location">Bali, Indonesia</span>
+        <h3 class="card-title">Rice Terraces</h3>
+        <span class="card-tag">Landscape</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG POSTS -->
+
+<section class="blog-section" id="journal">
+  <div class="reveal">
+    <p class="section-label">Travel Journal</p>
+    <h2 class="grid-title">Stories from the Road</h2>
+  </div>
+  <div class="blog-grid">
+    <article class="blog-card reveal">
+      <img class="blog-card-image" src="https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?w=700&q=80" alt="Japan">
+      <div class="blog-card-meta">
+        <span class="tag-pill">Japan</span>
+        <span>March 12, 2026</span>
+        <span>8 min</span>
+      </div>
+      <h3 class="blog-card-title">On Wabi-Sabi: Finding Beauty in Imperfection</h3>
+      <p class="blog-card-excerpt">Eleven days in Japan taught me to look differently — to find elegance in the weathered, the unfinished, the quietly decaying.</p>
+      <a href="#" class="read-more">Read Story</a>
+    </article>
+    <article class="blog-card reveal reveal-delay-1">
+      <img class="blog-card-image" src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=700&q=80" alt="Road trip">
+      <div class="blog-card-meta">
+        <span class="tag-pill">USA</span>
+        <span>Feb 28, 2026</span>
+        <span>11 min</span>
+      </div>
+      <h3 class="blog-card-title">Death Valley in February: A Desert Transformed</h3>
+      <p class="blog-card-excerpt">They said the wildflowers might bloom. We drove sixteen hours on a rumor and found ourselves standing in an ocean of gold.</p>
+      <a href="#" class="read-more">Read Story</a>
+    </article>
+    <article class="blog-card reveal reveal-delay-2">
+      <img class="blog-card-image" src="https://images.unsplash.com/photo-1534008897995-27a23e859048?w=700&q=80" alt="Ethiopia">
+      <div class="blog-card-meta">
+        <span class="tag-pill">Ethiopia</span>
+        <span>Jan 15, 2026</span>
+        <span>13 min</span>
+      </div>
+      <h3 class="blog-card-title">Lalibela: Churches Carved from Stone and Time</h3>
+      <p class="blog-card-excerpt">Arriving during Timkat, the air thick with incense and chant, I understood why some places demand silence and slow feet.</p>
+      <a href="#" class="read-more">Read Story</a>
+    </article>
+  </div>
+</section>
+
+<!-- QUOTE -->
+
+<section class="quote-section">
+  <blockquote class="quote-text reveal">"The journey itself is my home. Every frame a window — every road a sentence in a story I'm still learning to write."</blockquote>
+  <p class="quote-author reveal reveal-delay-1">— Wanderframe</p>
+</section>
+
+<!-- DESTINATIONS -->
+
+<section class="destinations" id="destinations">
+  <div class="grid-header reveal">
+    <div>
+      <p class="section-label">Places Explored</p>
+      <h2 class="grid-title">Destinations</h2>
+    </div>
+    <a href="#" class="view-all">All Destinations</a>
+  </div>
+  <div class="dest-grid">
+    <div class="dest-item reveal">
+      <img src="https://images.unsplash.com/photo-1504109586057-7a2ae83d1338?w=500&q=80" alt="Japan">
+      <div class="dest-overlay">
+        <span class="dest-country">East Asia</span>
+        <span class="dest-name">Japan</span>
+        <span class="dest-count">23 stories</span>
+      </div>
+    </div>
+    <div class="dest-item reveal reveal-delay-1">
+      <img src="https://images.unsplash.com/photo-1548700034-e7b3bd18ea8e?w=500&q=80" alt="Morocco">
+      <div class="dest-overlay">
+        <span class="dest-country">North Africa</span>
+        <span class="dest-name">Morocco</span>
+        <span class="dest-count">11 stories</span>
+      </div>
+    </div>
+    <div class="dest-item reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1516192518150-0d8fee5425e3?w=500&q=80" alt="Iceland">
+      <div class="dest-overlay">
+        <span class="dest-country">North Atlantic</span>
+        <span class="dest-name">Iceland</span>
+        <span class="dest-count">8 stories</span>
+      </div>
+    </div>
+    <div class="dest-item reveal reveal-delay-3">
+      <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=500&q=80" alt="Portugal">
+      <div class="dest-overlay">
+        <span class="dest-country">Western Europe</span>
+        <span class="dest-name">Portugal</span>
+        <span class="dest-count">9 stories</span>
+      </div>
+    </div>
+    <div class="dest-item reveal reveal-delay-4">
+      <img src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?w=500&q=80" alt="Vietnam">
+      <div class="dest-overlay">
+        <span class="dest-country">Southeast Asia</span>
+        <span class="dest-name">Vietnam</span>
+        <span class="dest-count">16 stories</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+
+<section class="newsletter" id="contact">
+  <div class="reveal">
+    <p class="section-label">Stay Connected</p>
+    <h2 class="newsletter-heading">Stories delivered to your <em>inbox</em></h2>
+    <p class="newsletter-sub">A monthly dispatch — new photographs, field notes, and routes less traveled. No noise, only signal.</p>
+  </div>
+  <div class="newsletter-form reveal reveal-delay-2">
+    <input class="newsletter-input" type="text" placeholder="Your name">
+    <input class="newsletter-input" type="email" placeholder="your@email.com">
+    <button class="newsletter-btn">Subscribe to the Journal</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Wanderframe</div>
+      <div class="footer-tagline">A photography journal without borders.</div>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Journal</h4>
+        <ul>
+          <li><a href="#">All Stories</a></li>
+          <li><a href="#">Asia</a></li>
+          <li><a href="#">Africa</a></li>
+          <li><a href="#">Europe</a></li>
+          <li><a href="#">Americas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Gallery</h4>
+        <ul>
+          <li><a href="#">Latest Frames</a></li>
+          <li><a href="#">Landscape</a></li>
+          <li><a href="#">Street</a></li>
+          <li><a href="#">Portrait</a></li>
+          <li><a href="#">Architecture</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">The Photographer</a></li>
+          <li><a href="#">Gear</a></li>
+          <li><a href="#">Prints</a></li>
+          <li><a href="#">Licensing</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Wanderframe — All rights reserved</span>
+    <span>Photography · Travel · Stories</span>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top  = my + 'px';
+  });
+
+  // Smooth ring follow
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Hover effects on interactive elements
+  document.querySelectorAll('a, button, .photo-card, .blog-card, .dest-item').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px';
+      cursor.style.height = '20px';
+      ring.style.width = '60px';
+      ring.style.height = '60px';
+      ring.style.opacity = '0.3';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px';
+      cursor.style.height = '12px';
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+      ring.style.opacity = '0.6';
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  revealEls.forEach(el => observer.observe(el));
+
+  // Nav blend on scroll
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) {
+      nav.style.background = 'rgba(245,240,232,0.95)';
+      nav.style.backdropFilter = 'blur(10px)';
+      nav.style.mixBlendMode = 'normal';
+      nav.style.boxShadow = '0 1px 0 rgba(0,0,0,0.08)';
+    } else {
+      nav.style.background = 'transparent';
+      nav.style.backdropFilter = 'none';
+      nav.style.mixBlendMode = 'multiply';
+      nav.style.boxShadow = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
